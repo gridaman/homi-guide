@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>층별 상품 찾기 · 호미화방</title>
+<link rel="stylesheet" href="screen.css">
+<script defer src="catalog.js"></script><script defer src="zones.js"></script><script defer src="products.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a href="./"><img class="logo" src="asset-6f9cd.png" alt="호미화방 홈"></a>
+<nav aria-label="주 메뉴"><a href="./">층별 안내</a><a href="products.html" aria-current="page">상품 찾기</a></nav>
+<form id="search-form"><img src="asset-b4d8b.svg" alt=""><input id="search" name="q" type="search" aria-label="상품명 검색" placeholder="찾으시는 화구를 입력하세요"></form>
+</div></header>
+<main class="product-screen">
+<div class="filters"><div id="floors" class="floor-links" aria-label="층 선택"></div><div id="categories" class="categories" aria-label="상품 카테고리"></div></div>
+<div class="product-layout">
+<section class="map-column" aria-label="매장 공간 그래픽">
+<div id="map" class="map"></div>
+<div class="zone-controls"><select id="zone" aria-label="진열 구역"></select><div id="keywords" class="keywords" aria-label="구역 상품 분류"></div></div>
+</section>
+<section class="product-column" aria-label="관련 상품">
+<p id="count" class="sr-only" role="status"></p>
+<div id="products" class="products"></div>
+<button id="more" type="button" hidden>상품 더 보기</button>
+</section>
+</div>
+</main>
+</body></html>
