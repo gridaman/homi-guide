@@ -132,11 +132,10 @@ function renderControls() {
   }));
 }
 
-function productCard([id, name, image, codes]) {
+function productCard([, name, image, codes]) {
   const card = document.createElement('article');
   card.className = 'product';
-  const link = document.createElement('a');
-  link.href = 'https://www.homi.co.kr/shop/goods_detail.php?ps_uid=' + encodeURIComponent(id);
+  card.tabIndex = -1;
   const photo = document.createElement('div');
   photo.className = 'photo';
   if (image.startsWith('https://image.bmit.co.kr/')) {
@@ -154,8 +153,7 @@ function productCard([id, name, image, codes]) {
   const title = document.createElement('strong');
   title.textContent = name.replace(/\s+\/\s+(?:개|병|자루|팩|권|장|통|롤|세트|박스)$/, '');
   info.append(label, title);
-  link.append(photo, info);
-  card.append(link);
+  card.append(photo, info);
   return card;
 }
 
@@ -244,8 +242,49 @@ for (const [level, label] of [[2,'2F 지류'], [1,'1F 화구']]) {
   byId('floors').append(button);
 }
 byId('zone').addEventListener('change', event => chooseZone(zones.find(zone => zone.level === floor && zone.code === event.target.value) ?? null));
-byId('more').addEventListener('click', () => appendResults()[0]?.querySelector('a').focus());
+byId('more').addEventListener('click', () => appendResults()[0]?.focus());
 search.addEventListener('input', () => render());
 byId('search-form').addEventListener('submit', event => event.preventDefault());
 populateCategories();
 render();
+
+const layout = document.querySelector('.product-layout');
+const splitter = byId('panel-splitter');
+const mapColumn = byId('map-column');
+
+function currentRatio() {
+  return Math.round(mapColumn.getBoundingClientRect().width / layout.clientWidth * 100);
+}
+
+function setRatio(ratio) {
+  const bounded = Math.max(30, Math.min(65, Math.round(ratio)));
+  layout.style.setProperty('--map-width', bounded + '%');
+  splitter.setAttribute('aria-valuenow', bounded);
+  splitter.setAttribute('aria-valuetext', '지도 ' + bounded + '%');
+}
+
+splitter.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  splitter.focus();
+  splitter.setPointerCapture(event.pointerId);
+});
+splitter.addEventListener('pointermove', event => {
+  if (!splitter.hasPointerCapture(event.pointerId)) return;
+  const bounds = layout.getBoundingClientRect();
+  setRatio((event.clientX - bounds.left - splitter.clientWidth / 2) / bounds.width * 100);
+});
+splitter.addEventListener('keydown', event => {
+  const changes = {ArrowLeft: currentRatio() - 2, ArrowRight: currentRatio() + 2, Home: 30, End: 65};
+  if (!(event.key in changes)) return;
+  event.preventDefault();
+  setRatio(changes[event.key]);
+});
+function resetRatio() {
+  layout.style.removeProperty('--map-width');
+  if (splitter.offsetWidth) splitter.setAttribute('aria-valuenow', currentRatio());
+  splitter.removeAttribute('aria-valuetext');
+}
+splitter.addEventListener('dblclick', resetRatio);
+new ResizeObserver(() => {
+  if (!layout.style.getPropertyValue('--map-width') && splitter.offsetWidth) resetRatio();
+}).observe(layout);

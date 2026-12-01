@@ -15,10 +15,11 @@
 <main class="product-screen">
 <div class="filters"><div id="floors" class="floor-links" aria-label="층 선택"></div><div id="categories" class="categories" aria-label="상품 카테고리"></div></div>
 <div class="product-layout">
-<section class="map-column" aria-label="매장 공간 그래픽">
+<section id="map-column" class="map-column" aria-label="매장 공간 그래픽">
 <div id="map" class="map"></div>
 <div class="zone-controls"><select id="zone" aria-label="진열 구역"></select><div id="keywords" class="keywords" aria-label="구역 상품 분류"></div></div>
 </section>
+<div id="panel-splitter" role="separator" tabindex="0" aria-label="지도와 상품 영역 크기 조절" aria-orientation="vertical" aria-controls="map-column" aria-valuemin="30" aria-valuemax="65" aria-valuenow="48" title="드래그로 크기 조절 · 두 번 클릭으로 초기화"></div>
 <section class="product-column" aria-label="관련 상품">
 <p id="count" class="sr-only" role="status"></p>
 <div id="products" class="products"></div>
