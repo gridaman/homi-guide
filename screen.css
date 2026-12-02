@@ -1,3 +1,5 @@
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 *{box-sizing:border-box}
 body{margin:0;color:#242730;background:#fff;font-family:Pretendard,"Apple SD Gothic Neo",Arial,sans-serif}
 p{margin:0}
