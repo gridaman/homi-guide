@@ -124,7 +124,7 @@ img{vertical-align:middle}
 .scanner-bars{position:absolute;inset:33% 26%;display:grid;grid-template-columns:2fr 2fr 3fr 2fr 2fr 4fr;gap:5%}
 .scanner-bars i{background:#0d5fe7;border-radius:20%}
 @media(min-width:701px){
-  .product-column{max-height:clamp(300px,69dvh,760px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+  .product-column{max-height:clamp(340px,79dvh,850px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
   .product-column::-webkit-scrollbar{display:none}
   .product-column:focus-visible{outline:2px solid #2170f2;outline-offset:3px}
 }
