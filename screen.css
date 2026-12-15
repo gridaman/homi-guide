@@ -97,12 +97,15 @@ img{vertical-align:middle}
 .hotspot{display:grid;place-items:center}
 .zone-code{
   pointer-events:none;
-  font-size:clamp(7px,2.25cqi,13px);
+  font-family:ui-monospace,"SF Mono",Consolas,monospace;
+  font-size:clamp(7px,2.5cqi,14px);
+  font-weight:650;
   line-height:1;
-  font-weight:700;
-  color:#243b56;
-  text-shadow:0 0 2px #fff,0 0 3px #fff;
+  color:#344d68;
 }
+.hotspot.tinted .zone-code{color:#163f70}
+.hotspot.selected-zone .zone-code{color:#123f82;font-weight:800}
+
 .scanner-control{
   display:flex;align-items:center;gap:8px;
   width:fit-content;margin-top:16px;
@@ -125,14 +128,3 @@ img{vertical-align:middle}
   .product-column::-webkit-scrollbar{display:none}
   .product-column:focus-visible{outline:2px solid #2170f2;outline-offset:3px}
 }
-
-.zone-code{
-  display:grid;place-items:center;
-  min-width:1.25em;height:1.25em;padding:0 .12em;
-  border-radius:.33em;background:#f8fbff;
-  box-shadow:0 0 0 1px #9eafc2;
-  color:#254363;text-shadow:none;
-  font-family:inherit;font-variant-numeric:tabular-nums;
-}
-.hotspot.tinted .zone-code{box-shadow:0 0 0 1px #57758c}
-.hotspot.selected-zone .zone-code{background:#194d92;color:white;box-shadow:none}
