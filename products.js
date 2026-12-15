@@ -65,6 +65,19 @@ const placements = {
   2: [385, 370, 1360, 1710, '51e82']
 };
 
+// The poster shows these scanners on 1F. Positions are aligned to the nearby
+// shelves and aisles on the site's floor plan, which uses a top-down view.
+const scannerLocations = [
+  [52,84], [68,73], [56,75], [72,67], [43,76], [59,64],
+  [68,60], [56,53], [48,61], [40,56], [34,51], [32,32],
+  [44,25], [33,18], [52,11], [22,49], [16,32], [8,32]
+];
+const scannerSwitch = byId('show-scanners');
+scannerSwitch.addEventListener('change', () => {
+  const layer = byId('scanner-layer');
+  if (layer) layer.hidden = !scannerSwitch.checked;
+});
+
 function renderMap(highlightedZones, focusCode) {
   const [left, top, width, height, defaultAsset] = placements[floor];
   const map = byId('map');
@@ -78,6 +91,11 @@ function renderMap(highlightedZones, focusCode) {
     hotspot.type = 'button';
     hotspot.className = 'hotspot';
     hotspot.dataset.code = zone.code;
+    const code = document.createElement('span');
+    code.className = 'zone-code';
+    code.setAttribute('aria-hidden', 'true');
+    code.textContent = zone.code;
+    hotspot.append(code);
     hotspot.setAttribute('aria-label', zone.code + ' 구역 ' + zone.label);
     hotspot.setAttribute('aria-pressed', String(selected === zone));
     hotspot.title = zone.code + ' · ' + zone.label;
@@ -94,6 +112,24 @@ function renderMap(highlightedZones, focusCode) {
     hotspot.addEventListener('click', () => chooseZone(selected === zone ? null : zone, zone.code));
     map.append(hotspot);
     if (focusCode === zone.code) hotspot.focus({preventScroll:true});
+  }
+
+  byId('scanner-control').hidden = floor !== 1;
+  if (floor === 1) {
+    const layer = document.createElement('div');
+    layer.id = 'scanner-layer';
+    layer.setAttribute('role', 'img');
+    layer.setAttribute('aria-label', '1층 바코드 스캐너 위치 ' + scannerLocations.length + '곳');
+    layer.hidden = !scannerSwitch.checked;
+    for (const [x, y] of scannerLocations) {
+      const marker = document.createElement('span');
+      marker.className = 'scanner-marker';
+      marker.style.left = x + '%';
+      marker.style.top = y + '%';
+      marker.innerHTML = '<span class="scanner-corners"></span><span class="scanner-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+      layer.append(marker);
+    }
+    map.append(layer);
   }
 }
 
@@ -186,6 +222,7 @@ function render(focusCode) {
   renderMap(highlightedZones, focusCode);
   visible = 0;
   byId('products').replaceChildren();
+  byId('products').parentElement.scrollTop = 0;
   byId('count').textContent = '상품 ' + results.length.toLocaleString('ko-KR') + '개';
   if (!results.length) {
     const empty = document.createElement('div');

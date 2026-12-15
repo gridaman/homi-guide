@@ -17,10 +17,14 @@
 <div class="product-layout">
 <section id="map-column" class="map-column" aria-label="매장 공간 그래픽">
 <div id="map" class="map"></div>
+<label id="scanner-control" class="scanner-control">
+  <input id="show-scanners" type="checkbox" role="switch">
+  바코드 스캐너 위치 표시
+</label>
 <div class="zone-controls"><select id="zone" aria-label="진열 구역"></select><div id="keywords" class="keywords" aria-label="구역 상품 분류"></div></div>
 </section>
 <div id="panel-splitter" role="separator" tabindex="0" aria-label="지도와 상품 영역 크기 조절" aria-orientation="vertical" aria-controls="map-column" aria-valuemin="30" aria-valuemax="65" aria-valuenow="48" title="드래그로 크기 조절 · 두 번 클릭으로 초기화"></div>
-<section class="product-column" aria-label="관련 상품">
+<section class="product-column" tabindex="0" aria-label="관련 상품">
 <p id="count" class="sr-only" role="status"></p>
 <div id="products" class="products"></div>
 <button id="more" type="button" hidden>상품 더 보기</button>
