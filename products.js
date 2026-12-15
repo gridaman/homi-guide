@@ -268,7 +268,7 @@ function render(focusCode) {
 
 function populateCategories() {
   const container = byId('categories');
-  container.replaceChildren(...[...visualCategories[floor], null].map(item => {
+  container.replaceChildren(...[null, ...visualCategories[floor]].map(item => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = item?.label ?? '전체';
