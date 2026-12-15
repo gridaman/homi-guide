@@ -142,8 +142,3 @@
 .f142{position:relative;flex-shrink:0;color:black;width:238px}
 .f143{word-break:break-word;position:absolute;align-content:stretch;display:flex;font-weight:500;align-items:center;justify-content:space-between;line-height:1.4;left:26px;font-style:normal;font-size:14px;top:1876px;letter-spacing:-0.28px;width:408px}
 .f144{word-break:break-word;position:absolute;align-content:stretch;display:flex;font-weight:500;align-items:center;justify-content:space-between;line-height:1.4;left:26px;font-style:normal;font-size:14px;top:1912px;letter-spacing:-0.28px;width:408px}
-.desktop .f31,.mobile .f31{background:linear-gradient(160deg,#eef5ff,#e4efff 55%,#f9fbff)}
-.f31>.f32,.f31>.f34,.f31>.f94{display:none}
-.desktop .f33{width:76%;left:12%;right:auto;bottom:18px;aspect-ratio:840 / 480}
-.mobile .f95{width:370px;height:250px;left:2.5px;top:auto;bottom:215px}
-.f33>.f7,.f95>.f7{object-fit:contain}

@@ -114,8 +114,8 @@ img{vertical-align:middle}
 .scanner-control input{width:17px;height:17px;accent-color:#2170f2}
 #scanner-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
 .scanner-marker{
-  position:absolute;width:clamp(11px,4cqi,24px);aspect-ratio:1;
-  background:#dceaff;border-radius:22%;box-shadow:inset 0 -2px #9cbff7,0 0 0 1px #4285ef;transform:translate(-50%,-50%);
+  position:absolute;width:clamp(13px,4.5cqi,26px);aspect-ratio:1;
+  background:#ffcb43;border-radius:22%;box-shadow:inset 0 -2px #eba414,0 0 0 1px #214d98;transform:translate(-50%,-50%);
 }
 .scanner-corners{position:absolute;inset:13%;background:
   url(scanner-left.svg) top left/30% auto no-repeat,
