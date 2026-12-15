@@ -12,8 +12,6 @@ img{vertical-align:middle}
 .fit{position:relative;width:min(100%,1280px);margin:auto;overflow:hidden}
 .fit.mobile{display:none}
 .canvas{transform-origin:top left}
-.home input{width:228px;background:none;border:0;padding:0;font:inherit}
-.home a:hover{text-decoration:underline}
 .site-header{border-bottom:1px solid #e6e8ea}
 .header-inner{width:min(100% - 48px,1006px);height:112px;display:flex;align-items:center;margin:auto;gap:32px}
 .logo{width:117px;height:35px;object-fit:contain}
@@ -127,3 +125,14 @@ img{vertical-align:middle}
   .product-column::-webkit-scrollbar{display:none}
   .product-column:focus-visible{outline:2px solid #2170f2;outline-offset:3px}
 }
+
+.zone-code{
+  display:grid;place-items:center;
+  min-width:1.25em;height:1.25em;padding:0 .12em;
+  border-radius:.33em;background:#f8fbff;
+  box-shadow:0 0 0 1px #9eafc2;
+  color:#254363;text-shadow:none;
+  font-family:inherit;font-variant-numeric:tabular-nums;
+}
+.hotspot.tinted .zone-code{box-shadow:0 0 0 1px #57758c}
+.hotspot.selected-zone .zone-code{background:#194d92;color:white;box-shadow:none}

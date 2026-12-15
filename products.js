@@ -46,18 +46,35 @@ let results = [];
 const search = byId('search');
 search.value = params.get('q') ?? '';
 
-const rulesMatch = (name, rules) => rules.some(rule => rule.every(token => name.includes(token)));
+const spelling = value => value
+  .replace(/아크릭/gu, '아크릴')
+  .replace(/뻬베오|페베오|pebeo/gu, '페베오')
+  .replace(/golden|골든|골덴/gu, '골덴')
+  .replace(/윈져|윈저/gu, '윈저')
+  .replace(/백붓|빽붓|바탕붓|배경붓/gu, '바탕붓')
+  .replace(/뺀찌|뺀치|슬립조인트|펜치/gu, '펜치')
+  .replace(/콤프레샤|컴프레셔|컴프레서/gu, '컴프레서')
+  .replace(/에어브러쉬|에어브러시/gu, '에어브러시')
+  .replace(/트레싱지|트레이싱지/gu, '트레이싱지')
+  .replace(/캔손|캔숀|canson/gu, '캔숀')
+  .replace(/판넬|패널/gu, '판넬')
+  .replace(/mayco|마이코/gu, '마이코')
+  .replace(/마루맨|마루망/gu, '마루망')
+  .replace(/미스터하비|mrhobby/gu, '미스터하비')
+  .replace(/페인트스트리퍼|페인트제거제/gu, '페인트제거제');
+
+const rulesMatch = (name, rules) => rules.some(rule => rule.every(token => name.includes(spelling(token))));
 const index = products.map(row => ({
   row,
-  name: normalize(row[1]),
-  text: normalize(row[1] + row[3].map(code => categories[code]).join(' '))
+  name: spelling(normalize(row[1])),
+  text: spelling(normalize(row[1] + row[3].map(code => categories[code]).join(' ')))
 }));
 
 function matchesCategory(item, category) {
   if (!category) return true;
   const {prefix, terms} = category;
   return (!prefix || item.row[3].some(code => code.startsWith(prefix))) &&
-    (!terms || terms.split(',').some(term => item.name.includes(normalize(term))));
+    (!terms || terms.split(',').some(term => item.name.includes(spelling(normalize(term)))));
 }
 
 const placements = {
@@ -203,7 +220,7 @@ function appendResults() {
 
 function render(focusCode) {
   const query = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-  const queryMatches = index.filter(item => query.every(term => item.text.includes(term)));
+  const queryMatches = index.filter(item => query.every(term => item.text.includes(spelling(term))));
   const filtered = selected ? queryMatches : queryMatches.filter(item => matchesCategory(item, activeCategory));
   const floorZones = zones.filter(zone => zone.level === floor);
   const categoryCodes = activeCategory?.codes?.split(' ');
@@ -229,7 +246,7 @@ function render(focusCode) {
     empty.className = 'empty';
     const message = document.createElement('p');
     message.textContent = keyword
-      ? '‘' + keyword.replaceAll('+', ' ') + '’에 해당하는 상품이 없습니다.'
+      ? '‘' + keyword.replaceAll('+', ' ') + '’에 해당하는 상품을 온라인 목록에서 찾지 못했어요. 매장 진열과 재고는 현장에서 확인해 주세요.'
       : '조건에 맞는 상품이 없습니다.';
     empty.append(message);
     if (keyword || query.length) {
