@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88">
-  <ellipse cx="44" cy="77" rx="33" ry="5" fill="#a2c1ef"/>
-  <rect x="12" y="23" width="48" height="53" rx="6" fill="#7fa9ed"/>
-  <rect x="19" y="16" width="49" height="54" rx="6" fill="#2169ce"/>
-  <path d="M32 9h30l14 14v38a5 5 0 0 1-5 5H32a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" fill="#edf4ff"/>
-  <path d="M62 9v14h14z" fill="#6b9be8"/>
-  <path d="M27 46c13 13 32 17 49 3v12a5 5 0 0 1-5 5H32a5 5 0 0 1-5-5z" fill="#d5e4fe"/>
-  <path d="M37 33h28M37 42h21M37 51h26" stroke="#1857bc" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="7" y="7" width="74" height="74" rx="19" fill="#f6faff" stroke="#a2c1ef" stroke-width="2"/>
+  <path d="M18 64c10 13 41 18 59-5v8a12 12 0 0 1-12 12H24a15 15 0 0 1-12-6z" fill="#e0edff"/>
+  <rect x="20" y="31" width="39" height="38" rx="8" fill="#9ec5ff"/>
+  <rect x="26" y="25" width="39" height="38" rx="8" fill="#216fdf"/>
+  <path d="M40 19h16a6 6 0 0 1 4.2 1.8l8 8A6 6 0 0 1 70 33v22a7 7 0 0 1-7 7H40a7 7 0 0 1-7-7V26a7 7 0 0 1 7-7z" fill="#f6faff" stroke="#9ec5ff" stroke-width="2"/>
+  <path d="M56 20v8a5 5 0 0 0 5 5h8" fill="#9ec5ff"/>
+  <path d="M42 38h18M42 45h14M42 52h18" stroke="#216fdf" stroke-width="3" stroke-linecap="round"/>
 </svg>
