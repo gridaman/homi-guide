@@ -97,9 +97,10 @@ img{vertical-align:middle}
 .hotspot{display:grid;place-items:center}
 .zone-code{
   pointer-events:none;
-  font-family:ui-monospace,"SF Mono",Consolas,monospace;
-  font-size:clamp(8px,1.05vw,13px);
-  font-weight:650;
+  font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:clamp(9px,1.05vw,13px);
+  font-weight:700;
+  text-align:center;
   line-height:1;
   color:#344d68;
 }
