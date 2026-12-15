@@ -110,6 +110,7 @@ function renderMap(highlightedZones, focusCode) {
     hotspot.dataset.code = zone.code;
     const code = document.createElement('span');
     code.className = 'zone-code';
+    code.dataset.script = /^[a-z]+$/.test(zone.code) ? 'lowercase' : /^[A-Z]+$/.test(zone.code) ? 'uppercase' : 'hangul';
     code.setAttribute('aria-hidden', 'true');
     code.textContent = zone.code;
     hotspot.append(code);
@@ -143,7 +144,6 @@ function renderMap(highlightedZones, focusCode) {
       marker.className = 'scanner-marker';
       marker.style.left = x + '%';
       marker.style.top = y + '%';
-      marker.innerHTML = '<span class="scanner-corners"></span><span class="scanner-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
       layer.append(marker);
     }
     map.append(layer);

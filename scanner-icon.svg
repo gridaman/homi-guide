@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48.284 48.284">
+  <rect width="48.284" height="48.284" rx="9.197" fill="#ffbb00"/>
+  <defs>
+    <path id="corner" d="M9.203 6.607h6.323a1.437 1.437 0 0 1 0 2.874H10.64v4.886a1.437 1.437 0 0 1-2.874 0V8.044c0-.794.643-1.437 1.437-1.437z"/>
+  </defs>
+  <g fill="#0d5fe7">
+    <use href="#corner"/>
+    <use href="#corner" transform="translate(48.872 0) scale(-1 1)"/>
+    <use href="#corner" transform="translate(0 48.277) scale(1 -1)"/>
+    <use href="#corner" transform="translate(48.872 48.277) scale(-1 -1)"/>
+    <rect x="12.647" y="16.103" width="2.299" height="17.244" rx="1.149"/>
+    <rect x="16.096" y="16.103" width="2.299" height="17.244" rx="1.149"/>
+    <rect x="19.545" y="16.103" width="3.449" height="17.244" rx="1.724"/>
+    <rect x="24.144" y="16.103" width="2.299" height="17.244" rx="1.149"/>
+    <rect x="27.593" y="16.103" width="2.299" height="17.244" rx="1.149"/>
+    <rect x="31.041" y="16.103" width="4.598" height="17.244" rx="2.299"/>
+  </g>
+</svg>

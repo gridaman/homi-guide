@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88">
-  <rect x="7" y="7" width="74" height="74" rx="19" fill="#f6faff" stroke="#a2c1ef" stroke-width="2"/>
+  <rect x="7" y="7" width="74" height="74" rx="19" fill="#e9f2ff"/>
   <path d="M18 64c10 13 41 18 59-5v8a12 12 0 0 1-12 12H24a15 15 0 0 1-12-6z" fill="#e0edff"/>
   <rect x="20" y="31" width="39" height="38" rx="8" fill="#9ec5ff"/>
   <rect x="26" y="25" width="39" height="38" rx="8" fill="#216fdf"/>
-  <path d="M40 19h16a6 6 0 0 1 4.2 1.8l8 8A6 6 0 0 1 70 33v22a7 7 0 0 1-7 7H40a7 7 0 0 1-7-7V26a7 7 0 0 1 7-7z" fill="#f6faff" stroke="#9ec5ff" stroke-width="2"/>
+  <path d="M40 19h16a6 6 0 0 1 4.2 1.8l8 8A6 6 0 0 1 70 33v22a7 7 0 0 1-7 7H40a7 7 0 0 1-7-7V26a7 7 0 0 1 7-7z" fill="#f6faff"/>
   <path d="M56 20v8a5 5 0 0 0 5 5h8" fill="#9ec5ff"/>
-  <path d="M42 38h18M42 45h14M42 52h18" stroke="#216fdf" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#216fdf"><rect x="40.5" y="36.5" width="21" height="3" rx="1.5"/><rect x="40.5" y="43.5" width="17" height="3" rx="1.5"/><rect x="40.5" y="50.5" width="21" height="3" rx="1.5"/></g>
 </svg>
