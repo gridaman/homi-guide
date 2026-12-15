@@ -94,11 +94,11 @@ img{vertical-align:middle}
 .home-cta:focus-visible{outline:3px solid #2170f2;outline-offset:3px}
 
 .map{container-type:inline-size}
-.hotspot{display:grid;place-items:center}
+.hotspot{display:grid;place-items:center;container-type:size;overflow:hidden}
 .zone-code{
   pointer-events:none;
   font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  font-size:clamp(9px,1.05vw,13px);
+  font-size:min(10px,65cqi,65cqb);
   font-weight:700;
   text-align:center;
   line-height:1;
